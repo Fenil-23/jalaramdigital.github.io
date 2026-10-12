@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jalaram Digital Solutions – Websites, AI & SEO</title>
+<meta name="description" content="Jalaram Digital Solutions builds websites, apps, AI tools and SEO that help businesses grow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF8EF; --surface:#FFFFFF; --ink:#10382B; --muted:#47695A; --line:#C6E2CD;
+  --lime:#A8E05F; --leaf:#2F9E69; --soft:#DCF0E0; --band:#0F3D2E; --band-ink:#EAF8EE; --band-muted:#A9D1B9;
+  --on-lime:#10382B;
+  --leafshape:40px 8px 40px 8px;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Comic Sans MS",cursive;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1E17; --surface:#12302A; --ink:#E5F6EA; --muted:#9DC2AE; --line:#25483B; --soft:#143226; --band:#06150F; --leaf:#4CC68A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1E17; --surface:#12302A; --ink:#E5F6EA; --muted:#9DC2AE; --line:#25483B; --soft:#143226; --band:#06150F; --leaf:#4CC68A;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth;height:auto}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem var(--body);padding:.85rem 1.5rem;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn-primary{background:var(--lime);color:var(--on-lime)}
+.btn-primary:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.15rem var(--display);letter-spacing:-.01em}
+.mark{width:38px;height:38px;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font:800 1.25rem var(--display);border-radius:20px 4px 20px 4px}
+.brand small{display:block;font:500 .72rem var(--body);color:var(--muted);letter-spacing:0;margin-top:-2px}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.theme{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.1rem}
+@media(max-width:860px){nav ul{display:none}.brand small{display:none}.nav-right .btn{padding:.65rem 1rem;font-size:.92rem}}
+
+/* hero */
+section{padding:88px 0}
+@media(max-width:700px){section{padding:64px 0}}
+section.hero{padding:64px 0 0;overflow-x:clip}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.2vw,4.9rem);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62% 92%,transparent 92%);padding:0 .08em}
+.hero .lede{font-size:1.2rem;color:var(--muted);max-width:33em;margin:24px 0 32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero h1,.hero .lede,.hero-actions,.picker-wrap{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .lede{animation-delay:.08s}.hero-actions{animation-delay:.16s}.picker-wrap{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}section.hero{padding-top:40px}}
+
+.picker-wrap{position:relative;padding:14px}
+.picker-wrap::before{content:"";position:absolute;inset:-6px -10px -14px 14px;background:var(--lime);opacity:.55;border-radius:58% 42% 48% 52% / 46% 56% 44% 54%;transform:rotate(-4deg)}
+.picker{position:relative;background:var(--surface);border:2px solid var(--ink);border-radius:var(--leafshape);padding:28px}
+.picker h2{font-size:1.25rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:500 .95rem var(--body);padding:.5rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result{border-top:1.5px dashed var(--line);padding-top:18px;min-height:215px}
+.result h3{font-size:1.35rem;margin-bottom:8px}
+.result p{color:var(--muted);font-size:1rem;margin-bottom:14px}
+.result ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.result li{display:flex;gap:10px;font-size:.98rem}
+.result li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50% 4px 50% 4px;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='%2310382B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.result .btn{padding:.6rem 1.1rem;font-size:.95rem}
+.sticker{position:absolute;z-index:2;font:700 1.35rem var(--hand);padding:.15rem .9rem;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.st1{top:-6px;right:-2px;background:var(--ink);color:var(--lime);transform:rotate(7deg)}
+.st2{bottom:-8px;left:-4px;background:var(--leaf);color:#fff;transform:rotate(-6deg)}
+
+.growth{display:block;width:100%;height:auto;margin-top:36px}
+.growth .line{stroke-dasharray:1500;stroke-dashoffset:1500;animation:draw 2.2s .5s ease-out forwards}
+.growth .leafend{opacity:0;transform-origin:1120px 22px;animation:pop .5s 2.5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+
+/* tape */
+.tape{background:var(--lime);color:var(--on-lime);transform:rotate(-1.4deg);margin:28px -20px 0;padding:14px 0;font:800 1.35rem var(--display);white-space:nowrap;overflow:hidden;text-align:center;letter-spacing:-.01em}
+.tape span{margin:0 18px}
+.tape i{font-style:normal;color:var(--leaf)}
+@media(max-width:700px){.tape{font-size:1rem}.tape span{margin:0 8px}}
+
+/* sections */
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:16px;font-size:1.12rem}
+
+/* bento services */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tile{background:var(--surface);border:2px solid var(--ink);padding:28px;border-radius:var(--leafshape);display:flex;flex-direction:column;gap:12px;transition:transform .2s}
+.tile:hover{transform:translateY(-4px)}
+.tile .ic{width:48px;height:48px;border-radius:50%;background:var(--bg);display:grid;place-items:center;border:1.5px solid var(--ink)}
+.tile .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{font-size:1.55rem}
+.tile p{color:var(--muted)}
+.tile ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tile li{font-size:.88rem;font-weight:500;padding:.25rem .75rem;border-radius:999px;border:1.5px solid currentColor;opacity:.9}
+.t1{grid-column:span 3;border-radius:60px 8px 60px 8px}
+.t2{grid-column:span 3;background:var(--band);color:var(--band-ink);border-color:var(--band);border-radius:8px 60px 8px 60px}
+.t2 p{color:var(--band-muted)}.t2 .ic{background:var(--lime);color:var(--on-lime);border-color:var(--lime)}
+.t3{grid-column:span 2;background:var(--lime);color:var(--on-lime);border-color:var(--ink)}
+.t3 p{color:#25533F}.t3 .ic{background:#fff;color:var(--on-lime)}
+.t4{grid-column:span 2}
+.t5{grid-column:span 2;background:var(--soft)}
+.t6{grid-column:span 6;flex-direction:row;align-items:center;gap:24px;flex-wrap:wrap}
+.t6 .tx{flex:1;min-width:260px;display:grid;gap:8px}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.t1,.t2,.t6{grid-column:span 2}.t3,.t4,.t5{grid-column:span 1}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 1}}
+
+/* AI band + chat */
+section.band{background:var(--band);color:var(--band-ink);margin:0 16px;border-radius:56px 8px 56px 8px}
+.band .sec-head p{color:var(--band-muted)}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.ai-list{display:grid;gap:22px;list-style:none;padding:0;margin:0}
+.ai-list li{padding-left:44px;position:relative}
+.ai-list li::before{content:"";position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50% 4px 50% 4px;background:var(--lime)}
+.ai-list h3{font-size:1.3rem;color:var(--lime);margin-bottom:4px}
+.ai-list p{color:var(--band-muted)}
+.chat{background:#F6FCF7;color:#10382B;border-radius:28px;overflow:hidden;border:3px solid var(--lime)}
+.chat-top{background:var(--lime);padding:12px 18px;font:700 1rem var(--display);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.chat-top small{font:500 .78rem var(--body);opacity:.8}
+.chat-log{padding:18px;display:flex;flex-direction:column;gap:10px;height:290px;overflow-y:auto}
+.bub{max-width:85%;padding:.6rem .95rem;border-radius:18px;font-size:.98rem;line-height:1.45}
+.bub.bot{background:#DDF0E0;border-bottom-left-radius:4px;align-self:flex-start}
+.bub.me{background:#10382B;color:#EAF8EE;border-bottom-right-radius:4px;align-self:flex-end}
+.dots{display:inline-flex;gap:4px;padding:.2rem 0}
+.dots b{width:7px;height:7px;border-radius:50%;background:#2F9E69;animation:blink 1s infinite}
+.dots b:nth-child(2){animation-delay:.15s}.dots b:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chat-q{padding:14px 18px 18px;border-top:1.5px dashed #BFE0C8;display:flex;flex-wrap:wrap;gap:8px}
+.chat-q button{font:500 .92rem var(--body);padding:.45rem .85rem;border-radius:999px;border:1.5px solid #10382B;background:#fff;color:#10382B;cursor:pointer}
+.chat-q button:hover{background:#10382B;color:#fff}
+.chat-q p{width:100%;font-size:.82rem;color:#47695A}
+@media(max-width:900px){.ai-grid{grid-template-columns:1fr}}
+
+/* SEO plant */
+.seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.seo-grid .sec-head{margin-bottom:24px}
+.plant-box{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.plant{width:150px;height:auto;display:block}
+.plant .stem{stroke-dasharray:230;stroke-dashoffset:200;transition:stroke-dashoffset .6s ease}
+.plant .lf{opacity:0;transform-box:fill-box;transform-origin:left center;transform:scale(.2);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.plant .lf.on{opacity:1;transform:scale(1)}
+.plant .bloom{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.1);transition:opacity .4s,transform .6s cubic-bezier(.2,1.6,.4,1)}
+.plant .bloom.on{opacity:1;transform:scale(1)}
+.score{font:700 1.15rem var(--display)}
+.score small{display:block;font:400 .95rem var(--body);color:var(--muted);margin-top:2px}
+.checks{background:var(--surface);border:2px solid var(--ink);border-radius:var(--leafshape);padding:12px 28px}
+.checks label{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks label:last-child{border-bottom:0}
+.checks input{appearance:none;flex:none;width:26px;height:26px;margin-top:1px;border:2px solid var(--ink);border-radius:50% 5px 50% 5px;cursor:pointer;display:grid;place-content:center;background:var(--bg)}
+.checks input::after{content:"✓";font-weight:800;font-size:.95rem;color:var(--on-lime);transform:scale(0);transition:transform .15s}
+.checks input:checked{background:var(--lime)}
+.checks input:checked::after{transform:scale(1)}
+.checks strong{display:block;font-weight:700}
+.checks span{color:var(--muted);font-size:.96rem}
+@media(max-width:900px){.seo-grid{grid-template-columns:1fr;gap:32px}}
+
+/* process */
+section.soft{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s}
+.step{padding:0 24px 0 0;position:relative}
+.step::before{counter-increment:s;content:counter(s);width:46px;height:46px;border-radius:50% 6px 50% 6px;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font:800 1.25rem var(--display);margin-bottom:20px;position:relative;z-index:1;border:2px solid var(--ink)}
+.step::after{content:"";position:absolute;top:22px;left:50px;right:6px;border-top:2.5px dashed var(--leaf)}
+.step:last-child::after{display:none}
+.step h3{font-size:1.3rem;margin-bottom:8px}
+.step p{color:var(--muted)}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:32px}.step::after{top:48px;bottom:-30px;left:22px;right:auto;border-top:0;border-left:2.5px dashed var(--leaf)}.step{padding:0 0 0 66px;min-height:46px}.step::before{position:absolute;left:0;top:0}}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:700 1.2rem var(--display);padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;line-height:1;transition:transform .2s;color:var(--leaf)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--muted);padding:0 0 22px;max-width:60ch}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.contact-info h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800}
+.contact-info p{color:var(--muted);margin:16px 0 24px}
+.contact-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.contact-list a{font-weight:700}
+.formbox{background:var(--surface);border:2px solid var(--ink);border-radius:var(--leafshape);padding:30px;display:grid;gap:16px;box-shadow:8px 8px 0 var(--lime)}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:.95rem}
+.field input,.field select,.field textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.75rem .9rem;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--lime);outline-offset:1px;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px}
+.form-note{font-size:.9rem;color:var(--muted)}
+.err{color:#C0392B;font-size:.9rem;min-height:1.2em}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+
+footer{padding:28px 0 44px;color:var(--muted);font-size:.95rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:28px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .growth .line{stroke-dashoffset:0}.growth .leafend{opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Jalaram Digital Solutions, home">
+      <span class="mark" aria-hidden="true">J</span>
+      <span>Jalaram Digital Solutions<small>Websites · AI · SEO</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#ai">AI</a></li>
+        <li><a href="#seo">SEO</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <button class="theme" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+      <a class="btn btn-primary" href="#contact">Get a free quote</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Help your business <em>grow</em> online.</h1>
+        <p class="lede">We build websites and apps, put AI to work on the jobs that slow you down, and get you found on Google. One team, one point of contact, no jargon.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start a project</a>
+          <a class="btn btn-ghost" href="#services">See what we do</a>
+        </div>
+      </div>
+
+      <div class="picker-wrap">
+        <span class="sticker st1" aria-hidden="true">AI inside</span>
+        <span class="sticker st2" aria-hidden="true">free first call</span>
+        <div class="picker" aria-labelledby="pickerTitle">
+          <h2 id="pickerTitle">What do you need help with?</h2>
+          <div class="chips" id="chips" role="group" aria-label="Choose a service"></div>
+          <div class="result" id="result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="growth" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="line" d="M0 108 C 120 108, 190 96, 290 88 S 450 92, 540 66 S 700 58, 790 40 S 960 34, 1090 22" fill="none" stroke="var(--leaf)" stroke-width="4" stroke-linecap="round"/>
+      <g class="leafend" transform="translate(1090 22)">
+        <path d="M0 0 C 14 -26, 46 -30, 62 -18 C 52 8, 22 18, 0 0Z" fill="var(--lime)" stroke="var(--ink)" stroke-width="2.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="tape" aria-hidden="true">
+    <span>Websites</span><i>✦</i><span>AI tools</span><i>✦</i><span>SEO</span><i>✦</i><span>Mobile apps</span><i>✦</i><span>Branding</span><i>✦</i><span>Hosting</span>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Everything technical, under one roof.</h2>
+      <p>Start with what you need today. Add the rest as you grow.</p>
+    </div>
+    <div class="bento">
+      <article class="tile t1">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Websites and web apps</h3>
+        <p>Fast, mobile-friendly sites that explain what you do and make it easy to contact you or buy.</p>
+        <ul><li>Business sites</li><li>Online stores</li><li>Booking systems</li><li>Redesigns</li></ul>
+      </article>
+      <article class="tile t2">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+        <h3>AI solutions</h3>
+        <p>Practical AI that saves your team hours every week, set up around how you already work.</p>
+        <ul><li>Chatbots</li><li>Automation</li><li>AI content</li><li>Team training</li></ul>
+      </article>
+      <article class="tile t3">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></div>
+        <h3>SEO</h3>
+        <p>Get found by the right customers when they search.</p>
+        <ul><li>Audits</li><li>Keywords</li><li>Local SEO</li><li>Reports</li></ul>
+      </article>
+      <article class="tile t4">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Apps and software</h3>
+        <p>Custom tools built for the way your business runs.</p>
+        <ul><li>Android</li><li>iOS</li><li>Billing and CRM</li></ul>
+      </article>
+      <article class="tile t5">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15 9a4 4 0 010 6M17.5 6.5a8 8 0 010 11"/></svg></div>
+        <h3>Marketing and branding</h3>
+        <p>Look consistent and professional wherever customers find you.</p>
+        <ul><li>Logo</li><li>Social media</li><li>Google ads</li></ul>
+      </article>
+      <article class="tile t6">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="tx"><h3>IT support and hosting</h3><p>Keep your site and tools online, secure and backed up, so you can stop worrying about them.</p></div>
+        <ul><li>Domain and email</li><li>Backups</li><li>Security</li><li>Speed tuning</li><li>Ongoing help</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ai" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>AI that does a real job in your business.</h2>
+      <p>We skip the hype. Every AI project starts with one slow, repetitive task and ends with it running by itself.</p>
+    </div>
+    <div class="ai-grid">
+      <ul class="ai-list">
+        <li><h3>Answers customers at 2 a.m.</h3><p>A chatbot trained on your own products, prices and policies, on your website or WhatsApp.</p></li>
+        <li><h3>Does the paperwork</h3><p>Enquiries, invoices and follow-ups handled between the apps you already use.</p></li>
+        <li><h3>Writes first drafts</h3><p>Product descriptions and social posts in your tone, ready for a quick human edit.</p></li>
+        <li><h3>Explains your numbers</h3><p>Sales and traffic reports turned into plain language.</p></li>
+      </ul>
+      <div class="chat" aria-label="Sample chatbot demo">
+        <div class="chat-top"><span>Green Leaf Café assistant</span><small>Sample demo</small></div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="chat-q" id="chatQ">
+          <p>Try asking it something. This is what we could build for your business.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="seo">
+  <div class="wrap seo-grid">
+    <div>
+      <div class="sec-head">
+        <h2>Good SEO is how a business grows.</h2>
+        <p>It's a handful of small things done properly. Tick what your site already has, and watch the plant grow.</p>
+      </div>
+      <div class="plant-box">
+        <svg class="plant" id="plant" viewBox="0 0 150 290" aria-hidden="true">
+          <path d="M45 262h60l-8 24H53z" fill="var(--leaf)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+          <path class="stem" id="stem" d="M75 262 V32" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+          <g id="leaves"></g>
+          <circle class="bloom" id="bloom" cx="75" cy="26" r="16" fill="var(--lime)" stroke="var(--ink)" stroke-width="2.5"/>
+        </svg>
+        <div class="score" id="score" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="checks" id="checks">
+      <label><input type="checkbox"><div><strong>Fast, mobile-friendly pages</strong><span>Most searches happen on phones, and slow sites lose visitors.</span></div></label>
+      <label><input type="checkbox"><div><strong>Right keywords on every page</strong><span>Titles and descriptions that match what customers type.</span></div></label>
+      <label><input type="checkbox"><div><strong>Google Business Profile</strong><span>Show up on Maps and in "near me" searches.</span></div></label>
+      <label><input type="checkbox"><div><strong>Helpful, regular content</strong><span>Pages and posts that answer real customer questions.</span></div></label>
+      <label><input type="checkbox"><div><strong>Clean technical setup</strong><span>Sitemap, indexing, structured data and no broken links.</span></div></label>
+      <label><input type="checkbox"><div><strong>Monthly reporting</strong><span>Clear numbers on rankings, visits and enquiries.</span></div></label>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How a project runs.</h2>
+      <p>Four steps, and you know where you stand at each one.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Talk</h3><p>A free call to understand your business, customers and goals.</p></div>
+      <div class="step"><h3>Plan</h3><p>A clear proposal with scope, timeline and price before any work starts.</p></div>
+      <div class="step"><h3>Build</h3><p>We design and develop, sharing progress so you can give feedback early.</p></div>
+      <div class="step"><h3>Launch and support</h3><p>We go live together, then stay on hand for fixes, updates and growth.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Common questions.</h2></div>
+    <div class="faq">
+      <details><summary>How long does a website take?</summary><p>A simple business site usually takes one to three weeks. Larger sites, stores and custom apps take longer, and we give you a timeline in the proposal.</p></details>
+      <details><summary>Will my site show up on Google?</summary><p>Every site we build has the SEO basics set up properly. Ranking higher takes ongoing work, which is where our SEO service comes in. Nobody can honestly guarantee a first-page position, so we promise steady, measurable progress instead.</p></details>
+      <details><summary>I have never used AI. Where do I start?</summary><p>Start with one task that eats your time. We look at it with you, show what AI can do, and set it up. You do not need technical knowledge.</p></details>
+      <details><summary>Do you work with small businesses?</summary><p>Yes. Shops, clinics, startups, service providers and growing companies are all welcome. We shape the work to your budget.</p></details>
+      <details><summary>Can you fix or improve my existing website?</summary><p>Yes. We can speed it up, fix problems, add features or redesign it without losing your search rankings.</p></details>
+      <details><summary>Do you offer support after launch?</summary><p>Yes. We offer maintenance plans covering updates, backups, security and small changes.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="soft">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <h2>Tell us what you need.</h2>
+      <p>Share a few details and we will reply with ideas and a quote. The quote is free.</p>
+      <ul class="contact-list">
+        <li>Email: <a id="mailLink" href="#">hello@yourdomain.com</a></li>
+        <li>WhatsApp / call: <a id="waLink" href="#">+91 00000 00000</a></li>
+      </ul>
+    </div>
+    <div class="formbox">
+      <div class="row2">
+        <div class="field"><label for="name">Your name</label><input id="name" autocomplete="name"></div>
+        <div class="field"><label for="biz">Business name</label><input id="biz" autocomplete="organization"></div>
+      </div>
+      <div class="field"><label for="svc">What do you need?</label>
+        <select id="svc">
+          <option>Website or web app</option><option>AI chatbot or automation</option><option>SEO and Google visibility</option>
+          <option>Mobile app or software</option><option>Digital marketing and branding</option><option>IT support and hosting</option><option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field"><label for="msg">A few details</label><textarea id="msg" placeholder="What does your business do, and what would you like to achieve?"></textarea></div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="sendWa" type="button">Send on WhatsApp</button>
+        <button class="btn btn-ghost" id="sendMail" type="button">Send by email</button>
+      </div>
+      <p class="form-note">This opens your WhatsApp or email app with your message ready to send.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr"></span> Jalaram Digital Solutions. All rights reserved.</span>
+    <span>Websites, AI and SEO for growing businesses.</span>
+  </div>
+</footer>
+
+<script>
+/* ===== EDIT THESE: your real contact details ===== */
+var CONTACT = {
+  email: "hello@yourdomain.com",
+  whatsapp: "910000000000",        // country code + number, no + or spaces
+  phoneDisplay: "+91 00000 00000"
+};
+
+/* hero picker */
+var SERVICES = {
+  "Website": { title: "A website that earns its keep", text: "A fast, clear site that tells visitors what you do and makes contacting you easy.", points: ["Designed for phones first", "Contact, booking or checkout built in", "SEO basics set up from day one"], pick: "Website or web app" },
+  "AI chatbot": { title: "A chatbot that knows your business", text: "Answers common questions on your site or WhatsApp and passes real enquiries to you.", points: ["Trained on your products and policies", "Works day and night", "Hands over to a human when needed"], pick: "AI chatbot or automation" },
+  "SEO": { title: "More of the right people finding you", text: "We fix what holds your site back and build what helps it rank.", points: ["Full audit of your current site", "Keywords, content and local listings", "Monthly report in plain language"], pick: "SEO and Google visibility" },
+  "Automation": { title: "Less repetitive work", text: "We connect your tools so routine tasks run on their own.", points: ["Enquiries sorted and answered faster", "Invoices and reports generated for you", "Fewer manual mistakes"], pick: "AI chatbot or automation" },
+  "App or software": { title: "Software built around you", text: "Custom apps for billing, orders, bookings or anything unique to your business.", points: ["Android, iOS or web", "Integrates with tools you use", "Support after launch"], pick: "Mobile app or software" }
+};
+var chips = document.getElementById("chips"), result = document.getElementById("result");
+function show(key){
+  var s = SERVICES[key];
+  Array.prototype.forEach.call(chips.children, function(b){ b.setAttribute("aria-pressed", b.textContent === key ? "true" : "false"); });
+  result.innerHTML = "<h3>" + s.title + "</h3><p>" + s.text + "</p><ul>" + s.points.map(function(p){return "<li>" + p + "</li>";}).join("") + "</ul><a class='btn btn-primary' href='#contact' data-pick='" + s.pick + "'>Ask about this</a>";
+}
+Object.keys(SERVICES).forEach(function(k){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = k;
+  b.addEventListener("click", function(){ show(k); });
+  chips.appendChild(b);
+});
+show("Website");
+result.addEventListener("click", function(e){
+  var a = e.target.closest("a[data-pick]");
+  if(a){ document.getElementById("svc").value = a.getAttribute("data-pick"); }
+});
+
+/* chatbot demo */
+var QA = [
+  ["What are your opening hours?", "We're open 9 am to 8 pm, Monday to Saturday. Would you like me to book you a table?"],
+  ["Do you deliver?", "Yes, we deliver within 5 km. Orders over ₹500 get free delivery."],
+  ["Can I talk to a person?", "Of course. I've passed your details to the owner, who will call you shortly."]
+];
+var log = document.getElementById("chatLog"), qbox = document.getElementById("chatQ");
+function bubble(text, cls){
+  var d = document.createElement("div"); d.className = "bub " + cls; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+bubble("Hi! I'm the assistant for Green Leaf Café. Ask me anything.", "bot");
+QA.forEach(function(qa){
+  var b = document.createElement("button"); b.type = "button"; b.textContent = qa[0];
+  b.addEventListener("click", function(){
+    bubble(qa[0], "me");
+    var t = bubble("", "bot"); t.innerHTML = "<span class='dots'><b></b><b></b><b></b></span>"; log.scrollTop = log.scrollHeight;
+    setTimeout(function(){ t.textContent = qa[1]; log.scrollTop = log.scrollHeight; }, 900);
+  });
+  qbox.appendChild(b);
+});
+
+/* SEO plant */
+var boxes = document.querySelectorAll("#checks input"), score = document.getElementById("score");
+var leavesG = document.getElementById("leaves"), stem = document.getElementById("stem"), bloom = document.getElementById("bloom");
+var NS = "http://www.w3.org/2000/svg", leafEls = [];
+for(var i = 0; i < 6; i++){
+  var y = 240 - i * 36, left = i % 2 === 1;
+  var g = document.createElementNS(NS, "g");
+  g.setAttribute("transform", "translate(75 " + y + ")" + (left ? " scale(-1 1)" : ""));
+  var p = document.createElementNS(NS, "path");
+  p.setAttribute("d", "M0 0 C 12 -26, 44 -30, 60 -16 C 50 8, 20 18, 0 0Z");
+  p.setAttribute("fill", i % 2 ? "var(--leaf)" : "var(--lime)");
+  p.setAttribute("stroke", "var(--ink)"); p.setAttribute("stroke-width", "2.5"); p.setAttribute("stroke-linejoin", "round");
+  p.setAttribute("class", "lf");
+  g.appendChild(p); leavesG.appendChild(g); leafEls.push(p);
+}
+function update(){
+  var n = 0, top = -1;
+  Array.prototype.forEach.call(boxes, function(b, i){
+    leafEls[i].classList.toggle("on", b.checked);
+    if(b.checked){ n++; top = i; }
+  });
+  var h = 24 + (top + 1) * 36;
+  stem.style.strokeDashoffset = String(230 - Math.min(h, 230));
+  bloom.classList.toggle("on", n === boxes.length);
+  if(n === 0) score.innerHTML = "Tick what your site already has.<small>We'll show you what's missing.</small>";
+  else if(n === boxes.length) score.innerHTML = "In full bloom!<small>We can help you keep it that way.</small>";
+  else score.innerHTML = n + " of " + boxes.length + " in place.<small>" + (boxes.length - n) + " to go. We can help with those.</small>";
+}
+Array.prototype.forEach.call(boxes, function(b){ b.addEventListener("change", update); });
+update();
+
+/* contact */
+document.getElementById("mailLink").textContent = CONTACT.email;
+document.getElementById("mailLink").href = "mailto:" + CONTACT.email;
+document.getElementById("waLink").textContent = CONTACT.phoneDisplay;
+document.getElementById("waLink").href = "https://wa.me/" + CONTACT.whatsapp;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+function buildMessage(){
+  var name = document.getElementById("name").value.trim();
+  var err = document.getElementById("err");
+  if(!name){ err.textContent = "Please enter your name so we know who to reply to."; document.getElementById("name").focus(); return null; }
+  err.textContent = "";
+  return "Hello Jalaram Digital Solutions,\n\nName: " + name +
+    "\nBusiness: " + (document.getElementById("biz").value.trim() || "-") +
+    "\nInterested in: " + document.getElementById("svc").value +
+    "\n\n" + (document.getElementById("msg").value.trim() || "I would like to know more.");
+}
+document.getElementById("sendWa").addEventListener("click", function(){
+  var m = buildMessage(); if(m) window.open("https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(m), "_blank", "noopener");
+});
+document.getElementById("sendMail").addEventListener("click", function(){
+  var m = buildMessage(); if(m) window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Enquiry: " + document.getElementById("svc").value) + "&body=" + encodeURIComponent(m);
+});
+
+/* theme toggle */
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var root = document.documentElement;
+  var dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+});
+</script>
+</body>
+</html>
